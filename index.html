@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Michi: learn Japanese</title>
+<meta name="claude:search" content="A Japanese course app in four stages, from kana to advanced speech. Learners hear phrases, trace characters, take quizzes and stage exams, and practise speaking aloud with a microphone check. Indigo and vermilion design with hanko stamps for progress.">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#f4f5fa;--card:#fff;--ink:#172041;--mut:#626b8b;--line:#e2e5f1;--red:#cf3f35;--ok:#178a5e;--pri:#2b3a8c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1428;--card:#1a2140;--ink:#eef0fa;--mut:#a2aaca;--line:#2e3760;--red:#ff7a6e;--ok:#5ed3a2;--pri:#4a5bd0;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1428;--card:#1a2140;--ink:#eef0fa;--mut:#a2aaca;--line:#2e3760;--red:#ff7a6e;--ok:#5ed3a2;--pri:#4a5bd0;color-scheme:dark}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans','Noto Sans JP',sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem 1rem 3rem}
+h1{font-size:1.6rem;line-height:1.2;margin:0}h2{font-size:1.45rem;line-height:1.3;margin:1rem 0 0}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.65rem .9rem}
+button{cursor:pointer;font-weight:600;font-size:.92rem}button:active{opacity:.7}
+:focus-visible{outline:3px solid var(--red)}
+.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.hero{position:relative;overflow:hidden;background:#202b66;color:#fff;border-radius:24px;padding:1.25rem;margin-bottom:1.25rem}
+.hero::after{content:'日本語';position:absolute;right:-.5rem;top:-1.2rem;font-size:5rem;font-weight:700;opacity:.08;pointer-events:none}
+.brand{display:flex;gap:.8rem;align-items:center}
+.logo,.badge{width:3rem;height:3rem;flex:none;display:grid;place-items:center;color:#fff;font:700 1.45rem 'Shippori Mincho',serif}
+.logo{border-radius:50%;background:#d8473c}.badge{border-radius:14px;background:var(--c)}
+.stat{display:flex;justify-content:space-between;margin:1.25rem 0 .4rem;font-size:.9rem}
+.bar{height:7px;border-radius:9px;background:rgba(127,137,180,.28);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c,#ff8d7e)}
+.cta{width:100%;margin-top:1rem;padding:.85rem;border:0;background:#fff;color:#202b66}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:.75rem 0;overflow:hidden}
+summary{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem .9rem;align-items:center;padding:1rem;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary small{display:block;color:var(--mut)}summary .bar{grid-column:1/-1;height:5px}
+.row{display:flex;gap:.8rem;align-items:center;width:100%;text-align:left;border-width:1px 0 0;border-radius:0;padding:.75rem 1rem}
+.row span:nth-child(2){flex:1}
+.num{width:2rem;height:2rem;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.8rem;color:var(--mut)}
+.done{border-color:var(--red);color:var(--red);transform:rotate(-10deg)}
+.q{background:color-mix(in srgb,var(--c) 11%,var(--card))}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.1rem;margin:.8rem 0;text-align:center}
+.jp{font-weight:700;font-size:1.9rem;line-height:1.45}
+.mut{color:var(--mut)}
+.tools{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin:.75rem 0}
+.hr .ro,.he .en{filter:blur(6px)}
+.opt{display:block;width:100%;margin:.6rem 0;text-align:left;font-size:1.05rem;padding:.9rem 1rem}
+.right{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.wrong{border:2px solid var(--red)}.q.q p{color:var(--red)}
+p.q{background:none;color:var(--red);font-weight:700}
+canvas{width:100%;border:1px dashed var(--mut);border-radius:14px;touch-action:none}
+input{width:100%;margin-bottom:.6rem;text-align:center}
+.tabs{display:flex;gap:.3rem;padding:.3rem;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.tabs button{flex:1;border:0}.tabs .on{background:var(--pri);color:#fff}
+.mic{display:block;width:5.5rem;height:5.5rem;margin:1.2rem auto;border:0;border-radius:50%;background:var(--red);font-size:2.2rem;box-shadow:0 0 0 8px color-mix(in srgb,var(--red) 18%,transparent)}
+.mic.live{animation:p .8s infinite alternate}@keyframes p{to{box-shadow:0 0 0 20px color-mix(in srgb,var(--red) 8%,transparent)}}
+@media(prefers-reduced-motion:reduce){.mic.live{animation:none;outline:4px solid var(--ink)}}
+.result{margin-top:1rem;padding:.6rem;border-radius:12px}.wide{width:100%}
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#202b66"><link rel="apple-touch-icon" href="icon-192.png"></head><body><main id="app"></main>
+<script src="offline.js"></script>
+<script>
+const S=[['Beginner',`Hiragana: a to ko~Each character is one sound. Vowels are a, i, u, e, o.~あ a い i う u え e お o か ka き ki く ku け ke こ ko
+Hiragana: sa to to~Note shi, chi and tsu.~さ sa し shi す su せ se そ so た ta ち chi つ tsu て te と to
+Hiragana: na to ho~As particles, は is said “wa” and へ is said “e”.~な na に ni ぬ nu ね ne の no は ha ひ hi ふ fu へ he ほ ho
+Hiragana: ma to n~Two dots (が ga, ざ za) voice a sound. A circle makes ぱ pa.~ま ma み mi む mu め me も mo や ya ゆ yu よ yo ら ra り ri る ru れ re ろ ro わ wa を wo ん n
+Katakana: first half~Katakana writes foreign words and names.~ア a イ i ウ u エ e オ o カ ka キ ki ク ku ケ ke コ ko サ sa シ shi ス su セ se ソ so タ ta チ chi ツ tsu テ te ト to ナ na ニ ni ヌ nu
+Katakana: second half~A long vowel is written ー, as in コーヒー (coffee).~ネ ne ノ no ハ ha ヒ hi フ fu ヘ he ホ ho マ ma ミ mi ム mu メ me モ mo ヤ ya ユ yu ヨ yo ラ ra リ ri ル ru レ re ロ ro ワ wa ヲ wo ン n
+Greetings~Add ございます to be polite. Friends just say おはよう.~おはようございます|ohayou gozaimasu|good morning;こんにちは|konnichiwa|hello;こんばんは|konbanwa|good evening;ありがとう|arigatou|thank you
+Introductions~は marks the topic and です means “is”.~はじめまして|hajimemashite|nice to meet you;私は学生です|watashi wa gakusei desu|I am a student;お名前は？|onamae wa|your name?;よろしくお願いします|yoroshiku onegaishimasu|pleased to know you
+Numbers~11 is 十一 (ten one). 20 is 二十 (two ten).~一|ichi|one;二|ni|two;三|san|three;十|juu|ten
+This and that~これ is near me, それ near you, あれ far from both.~これは本です|kore wa hon desu|this is a book;それは何ですか|sore wa nan desu ka|what is that?;あれは駅です|are wa eki desu|that over there is a station;水じゃないです|mizu ja nai desu|it is not water`],
+['Elementary',`Particles~を object, に destination, で place of action, と “with”.~本を読みます|hon o yomimasu|I read a book;学校に行きます|gakkou ni ikimasu|I go to school;家で食べます|ie de tabemasu|I eat at home;友達と話します|tomodachi to hanashimasu|I talk with a friend
+Past and negative~ます, ました, ません, ませんでした.~食べました|tabemashita|I ate;食べません|tabemasen|I don't eat;行きませんでした|ikimasen deshita|I didn't go;見ましょう|mimashou|let's watch
+Adjectives~い-adjectives change their ending. な-adjectives take な before a noun.~高い山|takai yama|a tall mountain;高くない|takakunai|not tall;静かな町|shizuka na machi|a quiet town;楽しかった|tanoshikatta|it was fun
+Questions~Add か to make a polite question.~どこですか|doko desu ka|where is it?;いくらですか|ikura desu ka|how much is it?;いつですか|itsu desu ka|when is it?;どうしてですか|doushite desu ka|why is that?
+Time~時 is the hour and 半 is half past.~今何時ですか|ima nanji desu ka|what time is it?;七時半です|shichiji han desu|it's half past seven;明日|ashita|tomorrow;昨日|kinou|yesterday
+There is~いる for living things, ある for objects and events.~猫がいます|neko ga imasu|there is a cat;時間があります|jikan ga arimasu|I have time;誰もいません|daremo imasen|nobody is here;本は机の上です|hon wa tsukue no ue desu|the book is on the desk
+Likes and wants~好き and 欲しい take が. Verb stem + たい means “want to”.~寿司が好きです|sushi ga suki desu|I like sushi;水が欲しいです|mizu ga hoshii desu|I want water;日本に行きたいです|nihon ni ikitai desu|I want to go to Japan;上手ですね|jouzu desu ne|you're good at it
+The て form~Links verbs to requests, ongoing actions and permission.~待ってください|matte kudasai|please wait;勉強しています|benkyou shite imasu|I am studying;撮ってもいいですか|totte mo ii desu ka|may I take a photo?;入ってはいけません|haitte wa ikemasen|you must not enter
+Reasons~だから is direct; ので is softer.~雨だから行かない|ame dakara ikanai|it's raining so I won't go;高いので買いません|takai node kaimasen|it's pricey so I won't buy it;でも|demo|but;一緒に行きませんか|issho ni ikimasen ka|shall we go together?
+Survival phrases~すみません also works as “sorry” and “thanks”.~すみません|sumimasen|excuse me;これをください|kore o kudasai|this one, please;トイレはどこ|toire wa doko|where's the toilet?;わかりません|wakarimasen|I don't understand`],
+['Intermediate',`Casual speech~Spoken Japanese drops particles and shortens endings.~何してるの？|nani shiteru no|what are you doing?;行かなきゃ|ikanakya|gotta go;いいじゃん|ii jan|that's nice, isn't it;食べちゃった|tabechatta|oops, I ate it
+Potential form~Says what you can do.~日本語が話せます|nihongo ga hanasemasu|I can speak Japanese;漢字が読めない|kanji ga yomenai|I can't read kanji;一人で行ける|hitori de ikeru|I can go alone;見ることができる|miru koto ga dekiru|able to see
+Conditionals~たら after, ば provided that, と whenever, なら if it's about.~着いたら電話して|tsuitara denwa shite|call when you arrive;安ければ買う|yasukereba kau|if it's cheap I'll buy;春になると暖かい|haru ni naru to atatakai|it's warm when spring comes;日本なら京都|nihon nara kyouto|for Japan, go to Kyoto
+Giving and receiving~あげる goes outward, くれる comes to me, もらう is receive.~本をあげた|hon o ageta|I gave a book;母がくれた|haha ga kureta|Mum gave it to me;先生にもらった|sensei ni moratta|I got it from the teacher;手伝ってくれてありがとう|tetsudatte kurete arigatou|thanks for helping me
+Intentions~つもり is a plan in mind; 予定 is a schedule.~行こう|ikou|let's go;留学するつもりです|ryuugaku suru tsumori desu|I plan to study abroad;始めようと思う|hajimeyou to omou|I think I'll start;引っ越す予定です|hikkosu yotei desu|I'm due to move
+Passive and causative~られる is done to you; させる makes or lets someone.~先生に褒められた|sensei ni homerareta|the teacher praised me;雨に降られた|ame ni furareta|I got rained on;野菜を食べさせる|yasai o tabesaseru|make someone eat vegetables;待たされた|matasareta|I was made to wait
+Seeming and hearsay~降りそう looks like; 降るそう I hear.~雨が降りそうだ|ame ga furisou da|it looks like rain;彼は来るそうだ|kare wa kuru souda|I hear he's coming;休みらしい|yasumi rashii|apparently it's a day off;夢のようだ|yume no you da|it's like a dream
+Change and habit~ようになる is a change; ようにする is an effort.~泳げるようになった|oyogeru you ni natta|I can swim now;走るようにしている|hashiru you ni shite iru|I make a point of running;忘れないように|wasurenai you ni|so you don't forget;行くことにした|iku koto ni shita|I decided to go
+Kanji words~Two-kanji words often use Chinese-style readings.~勉強|benkyou|study;経験|keiken|experience;約束|yakusoku|promise;必要|hitsuyou|necessary
+Natural replies~Short reactions keep a conversation alive.~そうなんだ|sou nan da|oh, I see;なるほど|naruhodo|that makes sense;まさか|masaka|no way;お疲れ様|otsukaresama|good work today`],
+['Advanced',`Respectful keigo~Raises the other person’s actions.~いらっしゃいますか|irasshaimasu ka|are they in?;召し上がってください|meshiagatte kudasai|please have some food;ご覧になりましたか|goran ni narimashita ka|have you seen it?;おっしゃる通りです|ossharu toori desu|you're quite right
+Humble keigo~Lowers your own actions.~参ります|mairimasu|I will go (humble);拝見します|haiken shimasu|I will look (humble);申します|moushimasu|I am called;伺います|ukagaimasu|I will visit
+Business Japanese~Set phrases for email and calls.~お世話になっております|osewa ni natte orimasu|thank you for your continued support;承知いたしました|shouchi itashimashita|certainly, understood;恐れ入りますが|osoreirimasu ga|sorry to trouble you, but;ご検討ください|gokentou kudasai|please consider it
+Written である style~Essays and reports use である, rarely heard in chat.~重要である|juuyou de aru|it is important;事実ではない|jijitsu dewa nai|it is not a fact;増加しつつある|zouka shitsutsu aru|it is steadily rising;言うまでもない|iu made mo nai|needless to say
+Formal grammar~Common in speeches and writing.~雨にもかかわらず|ame nimo kakawarazu|despite the rain;発展に伴い|hatten ni tomonai|along with development;彼に限って|kare ni kagitte|he of all people (never would);行かざるを得ない|ikazaru o enai|have no choice but to go
+News language~Headlines favour compact kanji words.~政府は発表した|seifu wa happyou shita|the government announced;景気が回復した|keiki ga kaifuku shita|the economy recovered;原因を調査中|genin o chousachuu|the cause is being investigated;影響が懸念される|eikyou ga kenen sareru|the impact is a concern
+Idioms~Body and animal images are common.~猫の手も借りたい|neko no te mo karitai|extremely busy;気が利く|ki ga kiku|attentive and thoughtful;腹が立つ|hara ga tatsu|to get angry;耳が痛い|mimi ga itai|that hits close to home
+Proverbs~ことわざ often appear in speech.~七転び八起き|nanakorobi yaoki|fall seven times, rise eight;猿も木から落ちる|saru mo ki kara ochiru|even experts slip up;一石二鳥|isseki nichou|two birds with one stone;花より団子|hana yori dango|substance over style
+Fine nuance~Small patterns that change the whole feeling.~行くわけがない|iku wake ga nai|no way would I go;行かないわけにいかない|ikanai wake ni ikanai|I can't very well skip it;できるものなら|dekiru mono nara|if only I could;言わんばかり|iwan bakari|as if to say
+Tactful speech~Indirect refusals are polite.~ちょっと難しいですね|chotto muzukashii desu ne|I'm afraid that's hard;考えさせてください|kangaesasete kudasai|let me think it over;差し支えなければ|sashitsukae nakereba|if you don't mind;お気持ちだけ頂きます|okimochi dake itadakimasu|kind of you, but no thanks`]]
+.map(([n,t])=>({n,l:t.split('\n').map(x=>{const[h,note,d]=x.split('~');let items;if(d.includes('|'))items=d.split(';').map(y=>{const[j,r,e]=y.split('|');return{j,r,e}});else{const a=d.split(' ');items=[];for(let i=0;i<a.length;i+=2)items.push({j:a[i],r:a[i+1],e:a[i+1],k:1})}return{h,note,items}})}));
+const app=document.getElementById('app');let done={},open=0;
+try{done=JSON.parse(localStorage.getItem('michi'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('michi',JSON.stringify(done))}catch(e){}};
+function el(tag,props={},...kids){const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n}
+const btn=(t,f,c='')=>el('button',{textContent:t,onclick:f,className:c});
+const show=(...k)=>{hush();app.replaceChildren(...k);scrollTo(0,0)};
+let sayId=0,sayTimer;
+function hush(){sayId++;clearTimeout(sayTimer);window.speechSynthesis?.cancel()}
+function say(t,rate=.9){const ss=window.speechSynthesis;if(!ss)return alertLine();hush();const id=sayId;
+const isRow=S[0].l.slice(0,6).some(l=>sitems(l).some(x=>x.j===t));
+const vs=ss.getVoices().filter(v=>v.lang.startsWith('ja')),v=vs.find(v=>/premium|enhanced/i.test(v.voiceURI+v.name))||vs.find(v=>/google|nanami|kyoko|o-?ren/i.test(v.name))||vs[0];
+const play=again=>{const u=new SpeechSynthesisUtterance((isRow?[...t].join('、'):t)+'。');u.lang='ja-JP';u.rate=rate<.7?.45:.7;u.volume=1;if(v)u.voice=v;
+u.onend=()=>{if(again&&id==sayId)sayTimer=setTimeout(()=>id==sayId&&play(false),1200+t.length*200)};ss.speak(u)};
+play(true)}
+function alertLine(){app.prepend(el('p',{className:'q',textContent:'Audio isn’t supported in this browser. Try opening the page in Safari or Chrome.'}))}
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const bar=(v,m)=>el('div',{className:'bar'},el('i',{style:`width:${v/m*100}%`}));
+function row(label,key,f,quiz,mark){return el('button',{className:'row'+(quiz?' q':''),onclick:f},el('span',{className:'num'+(done[key]?' done':''),textContent:done[key]?'済':mark}),el('span',{textContent:label}),el('span',{className:'mut',textContent:'›'}))}
+function home(){at(null);
+const total=S.length*13,n=Object.keys(done).length;
+let nx;S.some((s,i)=>s.l.some((l,j)=>!done[`l${i}.${j}`]&&(nx={i,j,l})));
+const hero=el('header',{className:'hero'},el('div',{className:'brand'},el('span',{className:'logo',textContent:'道'}),el('div',{},el('h1',{textContent:'Michi'}),el('small',{textContent:'Your path through Japanese'}))),
+el('div',{className:'stat'},el('span',{textContent:`${n} of ${total} steps done`}),el('b',{textContent:Math.round(n/total*100)+'%'})),bar(n,total),
+nx?btn(`${n?'Continue':'Start'}: ${nx.l.h}`,()=>lesson(nx.i,nx.j),'cta'):'');
+show(hero,tabs(0),...S.map((s,i)=>{const c=Object.keys(done).filter(k=>k.slice(1).split('.')[0]==i).length;
+const d=el('details',{open:i===open,style:`--c:${['#3d68cf','#1b8168','#7650bd','#c4433a'][i]}`},el('summary',{},el('span',{className:'badge',textContent:'初基中上'[i]}),el('div',{},el('b',{textContent:s.n}),el('small',{textContent:['Kana and first phrases','Grammar and daily life','Natural conversation','Keigo, news and nuance'][i]})),el('small',{textContent:`${c}/13`}),bar(c,13)));
+d.ontoggle=()=>{if(d.open)open=i};
+s.l.forEach((l,j)=>{d.append(row(l.h,`l${i}.${j}`,()=>lesson(i,j),0,j+1));
+if(j%5==4){const a=j-4;d.append(row(`Quiz: lessons ${a+1} to ${j+1}`,`c${i}.${a}`,()=>quiz(s.l.slice(a,j+1),10,`c${i}.${a}`),1,'?'))}});
+d.append(row(`${s.n} stage exam`,`f${i}`,()=>quiz(s.l,20,`f${i}`),1,'★'));return d}))}
+function lesson(i,j){open=i;const l=S[i].l[j],box=el('div');
+const cards=l.items.map(it=>{const pad=el('div');return el('div',{className:'item'},el('div',{className:'jp',lang:'ja',textContent:it.j}),el('div',{className:'ro',textContent:it.r}),it.k?'':el('div',{className:'en mut',textContent:it.e}),
+el('div',{className:'tools'},btn('🔊 Listen',()=>say(it.j)),btn('🐢 Slow',()=>say(it.j,.5)),btn('✍️ Write',()=>pad.firstChild?pad.replaceChildren():draw(pad,it.j))),pad)});
+box.append(...cards);
+show(btn('‹ All lessons',home),el('h2',{textContent:l.h}),el('small',{className:'mut',textContent:`${S[i].n}, lesson ${j+1} of 10`}),el('p',{textContent:l.note}),el('p',{className:'mut',textContent:'Listen, say it aloud, then write it. Hide a line to test your memory.'}),
+el('div',{className:'tools'},btn('Hide/show romaji',()=>box.classList.toggle('hr')),btn('Hide/show English',()=>box.classList.toggle('he'))),box,
+el('div',{className:'tools'},btn('Practice this lesson',()=>quiz([l],6)),btn('Stamp lesson complete',()=>{done[`l${i}.${j}`]=1;save();j<9?lesson(i,j+1):home()},'pri')))}
+function draw(pad,text){const c=el('canvas',{width:600,height:320}),x=c.getContext('2d');let guide=true,down=false;
+const clear=()=>{x.clearRect(0,0,600,320);if(guide){x.globalAlpha=.25;x.fillStyle='#888';x.textAlign='center';x.textBaseline='middle';x.font=`${Math.min(220,560/[...text].length)}px serif`;x.fillText(text,300,160);x.globalAlpha=1}};
+const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*320/r.height]};
+c.onpointerdown=e=>{down=true;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...pos(e))};
+c.onpointermove=e=>{if(!down)return;x.lineTo(...pos(e));x.strokeStyle='#d9483b';x.lineWidth=9;x.lineCap='round';x.stroke()};
+c.onpointerup=c.onpointercancel=()=>down=false;clear();
+pad.append(c,el('div',{className:'tools'},btn('Clear',clear),btn('Guide on/off',()=>{guide=!guide;clear()})))}
+function quiz(lessons,count,key){const pool=lessons.flatMap(l=>l.items),qs=shuffle(pool).slice(0,count);let n=0,score=0;
+const norm=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+function next(){if(n==qs.length){const pct=Math.round(score/qs.length*100),pass=pct>=80;if(pass&&key){done[key]=1;save()}
+return show(el('h2',{textContent:`You scored ${score} of ${qs.length} (${pct}%)`}),el('p',{textContent:pass?'合格！ You passed.':'Reach 80% to pass. Review the lessons and try again.'}),el('div',{className:'tools'},btn('Try again',()=>quiz(lessons,count,key)),btn('Back to lessons',home)))}
+const it=qs[n],type=n%3,fb=el('p'),body=el('div');let answered=false;
+const finish=ok=>{answered=true;if(ok)score++;fb.textContent=`${ok?'Correct.':'Not quite.'} ${it.j} is “${it.r}”${it.k?'':', meaning '+it.e}.`;fb.className=ok?'':'q';body.append(btn('Next',()=>{n++;next()},'pri'))};
+const typed=type==2&&(it.k||it.r.length<=16);
+const prompt=type==1?'Listen. Which did you hear?':typed?'Type this in romaji':type==2?'How do you say this in Japanese?':it.k?'Which sound is this?':'What does this mean?';
+const head=type==1?btn('🔊 Play sound',()=>say(it.j)):el('div',{className:'jp',textContent:type==2&&!typed?it.e:it.j});
+if(typed){const inp=el('input',{autocapitalize:'off',autocomplete:'off',placeholder:'romaji'});const check=btn('Check answer',()=>{if(answered||!inp.value.trim())return;check.remove();inp.disabled=true;finish(norm(inp.value)==norm(it.r))},'pri');inp.onkeydown=e=>{if(e.key=='Enter')check.click()};body.append(inp,check)}
+else{const f=type==0?'e':'j',same=r=>r=='wo'?'o':r;
+const others=shuffle(pool.filter(o=>o!==it&&same(o.r)!==same(it.r)&&o[f]!==it[f]));
+const seen=new Set([same(it.r)]),wrong=others.filter(o=>!seen.has(same(o.r))&&seen.add(same(o.r))).slice(0,3);
+shuffle([it,...wrong]).forEach(o=>{const b=btn(o[f],()=>{if(answered)return;if(o!==it)b.classList.add('wrong');body.querySelectorAll('.opt').forEach(z=>{if(z.textContent===it[f])z.classList.add('right')});finish(o===it)},'opt');body.append(b)})}
+show(btn('Quit quiz',home),bar(n,qs.length),el('p',{className:'mut',textContent:`Question ${n+1} of ${qs.length}. ${prompt}`}),el('div',{className:'item'},head),body,fb);if(type==1)say(it.j)}
+next()}
+const TIPS=[`Keep each vowel short and crisp.|し is “shi”; つ is “tsu”, as at the end of “cats”.|ふ is a soft puff between “fu” and “hu”.|The ら row is a light tap between l and r.|Katakana sounds exactly like hiragana.|Give every character one even beat.|The う in ありがとう stretches the o.|です usually sounds like “dess”.|Hold the long u in じゅう.|Let your voice rise at the end of a question.`,
+`Say particles lightly: は is “wa”, を is “o”.|ます often sounds like “mass”.|Don’t clip the い endings.|Let か rise like a real question.|Keep the beats even: し・ち・じ・は・ん.|Say います and あります smoothly.|好き sounds close to “ski”.|Pause briefly at the small っ in 待って.|Pause a little after から or ので.|Say すみません softly.`,
+`Casual speech is quick and relaxed.|Don’t swallow the える endings.|Pause after the たら or ば part.|Slow down on who gives and who receives.|Hold the long o in 行こう.|Say every sound in られた.|降りそう and 降るそう differ by one vowel.|ように is three beats: yo-u-ni.|Hold long vowels, as in べんきょう.|Tone carries the feeling, so copy it closely.`,
+`Speak keigo slowly and calmly.|Soften your ending to sound humble.|Say set phrases as one smooth unit.|Written style sounds formal, like a speech.|Pause slightly before the grammar pattern.|Stay even, like a news reader.|Say each idiom as one chunk.|Proverbs have a rhythm, so tap it out.|Small words carry the meaning. Don’t rush them.|Trail off gently to sound tactful.`];
+const COL=['#3d68cf','#1b8168','#7650bd','#c4433a'];
+let sp={},sopen=0;try{sp=JSON.parse(localStorage.getItem('michiSpeak2'))||{}}catch(e){}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const at=v=>{try{v===null?sessionStorage.removeItem('michiAt'):sessionStorage.setItem('michiAt',v)}catch(e){}};
+const tabs=on=>el('nav',{className:'tabs'},btn('✍️ Writing',home,on?'':'on'),btn('🎤 Speaking',speakHome,on?'on':''));
+const sitems=l=>l.items[0].k?l.items.reduce((g,it)=>{if(!g.length||it.r.endsWith('a'))g.push({j:'',r:''});const t=g[g.length-1];t.j+=it.j;t.r+=(t.r?' ':'')+it.r;return g},[]):l.items;
+const clean=t=>t.replace(/[\s。、？！?!.,・ー]/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/を/g,'お').replace(/10/g,'十').replace(/[1-9]/g,d=>'〇一二三四五六七八九'[d]).replace(/下さい/g,'ください').replace(/初め/g,'はじめ').replace(/宜しく/g,'よろしく');
+function sim(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!=b[j-1]));p=c}return 1-p[b.length]/Math.max(a.length,b.length,1)}
+function speakHome(){at(null);const n=Object.keys(sp).length,total=S.length*13;
+const line=(t,key,mark,q)=>el('button',{className:'row'+(q?' q':''),onclick:()=>go(key)},el('span',{className:'num'+(sp[key]?' done':''),textContent:sp[key]?'済':mark}),el('span',{textContent:t}),el('span',{className:'mut',textContent:'›'}));
+show(el('header',{className:'hero'},el('h1',{textContent:'Speaking studio'}),el('p',{textContent:`Say what you’ve learned to write. ${n} of ${total} steps done.`}),bar(n,total)),tabs(1),window.OFF?OFF.panel():'',
+...S.map((s,i)=>{const c=Object.keys(sp).filter(k=>k.slice(1).split('.')[0]==i).length;
+const d=el('details',{open:i==sopen,style:`--c:${COL[i]}`},el('summary',{},el('span',{className:'badge',textContent:'初基中上'[i]}),el('b',{textContent:`Stage ${i+1}: ${s.n}`}),el('small',{textContent:`${c}/13`}),bar(c,13)));
+d.ontoggle=()=>{if(d.open)sopen=i};
+s.l.forEach((l,j)=>{d.append(line(l.h,`l${i}.${j}`,j+1));if(j%5==4)d.append(line(`Speaking quiz: lessons ${j-3} to ${j+1}`,`c${i}.${j-4}`,'?',1))});
+d.append(line(`${s.n} speaking exam`,`f${i}`,'★',1));return d}))}
+const listen=(it,label='🔊 Listen')=>el('div',{className:'tools'},btn(label,()=>say(it.j)),btn('🐢 Slow',()=>say(it.j,.5)));
+function go(key){at(key);const t=key[0],[i,x]=key.slice(1).split('.').map(Number);sopen=i;
+if(t=='l'){const l=S[i].l[x],list=sitems(l);
+return show(btn('‹ Speaking',speakHome),el('h2',{textContent:l.h}),el('p',{textContent:TIPS[i].split('|')[x]}),el('p',{className:'mut',textContent:'Step 1: listen and repeat. Step 2: speak each one into the mic.'}),
+...list.map(it=>el('div',{className:'item'},el('div',{className:'jp',lang:'ja',textContent:it.j}),el('div',{textContent:it.r}),el('div',{className:'mut',textContent:it.e||''}),listen(it))),
+btn('Start speaking',()=>run(key,l.h,list),'pri wide'))}
+const pool=(t=='f'?S[i].l:S[i].l.slice(x,x+5)).flatMap(sitems);
+run(key,t=='f'?`${S[i].n} speaking exam`:'Speaking quiz',shuffle(pool).slice(0,t=='f'?12:8),true)}
+function run(key,title,list,test){let n=0,good=0,rec;
+function next(){
+if(n==list.length){const pass=good/n>=.8;if(pass){sp[key]=1;try{localStorage.setItem('michiSpeak2',JSON.stringify(sp))}catch(e){}}
+return show(el('h2',{textContent:`${good} of ${n} came through clearly`}),el('p',{textContent:pass?'合格！ Stamped as complete.':'Reach 80% to earn the stamp.'}),el('div',{className:'tools'},btn('Try again',()=>go(key)),btn('Back to speaking',speakHome,'pri')))}
+const it=list[n],hide=test&&it.e,out=el('div',{className:'result',ariaLive:'polite'}),inp=el('input',{lang:'ja',placeholder:'Keyboard mic: speak into here'});let ok=false,live=false;
+const judge=heard=>{const p=Math.round(100*Math.max(...heard.map(h=>sim(clean(h),clean(it.j)))));ok=ok||p>=85;
+out.className='result '+(p>=85?'right':'wrong');out.replaceChildren(el('b',{textContent:p>=85?`Clear (${p}% match)`:p>=60?`Close (${p}% match). Listen and retry.`:`Not matched (${p}%). Try slower.`}),el('div',{lang:'ja',textContent:'Heard: '+heard[0]}))};
+const stop=()=>{live=false;mic.classList.remove('live')};
+const blocked=()=>{stop();out.textContent='The mic isn’t available here. Open this page in Chrome or Safari and allow it, or use your keyboard’s mic in the box below.'};
+const mic=btn('🎤',()=>{if(live)return rec.stop();if(window.OFF&&OFF.ready){hush();live=true;rec=OFF.start(mic,out,judge,stop);return}if(!navigator.onLine){out.textContent='You’re offline. Install the voice check from the Speaking tab.';return}if(!SR)return blocked();
+rec=new SR();rec.lang='ja-JP';rec.maxAlternatives=5;
+rec.onresult=e=>judge([...e.results[0]].map(a=>a.transcript));
+rec.onerror=e=>{if(e.error=='no-speech')out.textContent='Nothing heard. Tap the mic and try again.';else if(e.error!='aborted')blocked()};
+rec.onend=stop;hush();live=true;mic.classList.add('live');out.className='result';out.textContent='Listening… tap again to stop.';try{rec.start()}catch(e){blocked()}},'mic');
+mic.ariaLabel='Record your voice';
+show(btn('‹ Speaking',()=>{rec?.abort();speakHome()}),el('p',{className:'mut',textContent:`${title}: ${n+1} of ${list.length}`}),bar(n,list.length),
+el('div',{className:'item'},el('div',{className:'jp',textContent:hide?it.e:it.j}),el('div',{className:'mut',textContent:hide?'Say this in Japanese':test?'Read this aloud':it.r+(it.e?': '+it.e:'')}),listen(it,test?'🔊 Hint':'🔊 Listen'),mic,out),
+inp,btn('Check what’s in the box',()=>inp.value.trim()&&judge([inp.value]),'wide'),
+el('p',{className:'mut',textContent:'This checks the words recognised. It can’t judge pitch or accent.'}),
+btn(n==list.length-1?'Finish':'Next',()=>{rec?.abort();good+=ok;n++;next()},'pri wide'))}
+next()}
+let back=null;try{back=sessionStorage.getItem('michiAt')}catch(e){}
+/^[lcf]\d/.test(back)?go(back):home();
+</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js')</script></body></html>
