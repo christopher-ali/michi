@@ -1,0 +1,2 @@
+# michi
+Japanese learning app
